@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping Process</title>
+</head>
+<body>
+
+    <h1>Online Shopping System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 7: Online Shopping Process
+
+        function AddToCart(callback) {
+
+            document.getElementById("output").innerHTML =
+                "Product Added to Cart";
+
+            callback();
+        }
+
+        function PlaceOrder(callback) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Order Placed Successfully";
+
+            callback();
+        }
+
+        function MakePayment(callback) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Payment Successful";
+
+            callback();
+        }
+
+        function GenerateInvoice() {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Invoice Generated Successfully";
+        }
+
+        AddToCart(function() {
+
+            PlaceOrder(function() {
+
+                MakePayment(function() {
+
+                    GenerateInvoice();
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

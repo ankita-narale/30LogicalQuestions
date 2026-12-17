@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Countdown</title>
+</head>
+<body>
+
+    <h1>Digital Countdown</h1>
+
+    <h2 id="output"></h2>
+
+    <script>
+
+        // Task 9: Digital Countdown
+
+        let count = 10;
+
+        function Countdown() {
+
+            if (count >= 1) {
+
+                document.getElementById("output").innerHTML = count;
+
+                count--;
+
+                setTimeout(Countdown, 1000);
+
+            } else {
+
+                document.getElementById("output").innerHTML =
+                    "Happy New Year";
+            }
+        }
+
+        Countdown();
+
+    </script>
+
+</body>
+</html>

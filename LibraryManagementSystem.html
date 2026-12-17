@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+</head>
+<body>
+
+    <h1>Library Management System</h1>
+
+    <h3 id="output">Processing Book Issue...</h3>
+
+    <script>
+
+        // Task 25: Library Management System
+
+        function CheckBookAvailability() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let bookAvailable = true;
+
+                    if (bookAvailable) {
+
+                        resolve("Book Available");
+
+                    } else {
+
+                        reject("Book Not Available");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function IssueBook() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let bookIssued = true;
+
+                    if (bookIssued) {
+
+                        resolve("Book Issued Successfully");
+
+                    } else {
+
+                        reject("Book Issue Failed");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function UpdateDatabase() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let databaseUpdated = true;
+
+                    if (databaseUpdated) {
+
+                        resolve("Library Database Updated");
+
+                    } else {
+
+                        reject("Database Update Failed");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function GenerateReceipt() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Book Issue Receipt Generated");
+
+                }, 1000);
+
+            });
+        }
+
+        CheckBookAvailability()
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML =
+                result + "<br>";
+
+            return IssueBook();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return UpdateDatabase();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return GenerateReceipt();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML += result;
+
+        })
+
+        .catch(function(error) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Error: " + error;
+
+        });
+
+    </script>
+
+</body>
+</html>

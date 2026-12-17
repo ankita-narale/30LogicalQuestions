@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete Banking Application</title>
+</head>
+<body>
+
+    <h1>Complete Banking Application</h1>
+
+    <h3 id="output">Processing Bank Transaction...</h3>
+
+    <script>
+
+        // Task 30: Complete Banking Application
+
+        let accountNumber = 123456;
+
+        let correctAccountNumber = 123456;
+
+        let balance = 20000;
+
+        let withdrawAmount = 5000;
+
+        // Step 1: Verify Account Number
+
+        function VerifyAccount() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    if (accountNumber === correctAccountNumber) {
+
+                        resolve("Account Verified Successfully");
+
+                    } else {
+
+                        reject("Invalid Account Number");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        // Step 2: Check Account Balance
+
+        function CheckBalance() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    if (balance >= withdrawAmount) {
+
+                        resolve("Sufficient Balance Available");
+
+                    } else {
+
+                        reject("Insufficient Account Balance");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        // Step 3: Withdraw Money
+
+        function WithdrawMoney() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    if (withdrawAmount > 0 && withdrawAmount <= balance) {
+
+                        resolve("Money Withdrawn Successfully");
+
+                    } else {
+
+                        reject("Withdrawal Failed");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        // Step 4: Update Account Balance
+
+        function UpdateBalance() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    balance = balance - withdrawAmount;
+
+                    resolve("Account Balance Updated");
+
+                }, 1000);
+
+            });
+        }
+
+        // Step 5: Generate Transaction Receipt
+
+        function GenerateReceipt() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Transaction Receipt Generated Successfully");
+
+                }, 1000);
+
+            });
+        }
+
+        // Execute All Operations Using Async/Await
+
+        async function BankingApplication() {
+
+            try {
+
+                let account = await VerifyAccount();
+
+                document.getElementById("output").innerHTML =
+                    account;
+
+                let availableBalance = await CheckBalance();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + availableBalance;
+
+                let withdrawal = await WithdrawMoney();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + withdrawal;
+
+                let update = await UpdateBalance();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + update;
+
+                let receipt = await GenerateReceipt();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + receipt +
+                    "<br>Account Number: " + accountNumber +
+                    "<br>Withdrawal Amount: ₹" + withdrawAmount +
+                    "<br>Remaining Balance: ₹" + balance;
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML +=
+                    "<br>Transaction Error: " + error;
+            }
+        }
+
+        BankingApplication();
+
+    </script>
+
+</body>
+</html>

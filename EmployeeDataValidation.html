@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Data Validation</title>
+</head>
+<body>
+
+    <h1>Employee Data Validation</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 14: Employee Data Validation
+
+        let employeeId = 101;
+
+        let employeePromise = new Promise(function(resolve, reject) {
+
+            if (employeeId === 101) {
+
+                resolve("Employee Found");
+
+            } else {
+
+                reject("Employee Not Found");
+            }
+
+        });
+
+        employeePromise
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML = result;
+
+            })
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML = error;
+
+            });
+
+    </script>
+
+</body>
+</html>

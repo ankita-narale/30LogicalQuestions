@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Salary Processing</title>
+</head>
+<body>
+
+    <h1>Employee Salary Processing</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 4: Employee Salary Processing
+
+        function CalculateSalary(basicSalary, callback) {
+
+            let hra = basicSalary * 0.20;
+
+            let da = basicSalary * 0.10;
+
+            let totalSalary = basicSalary + hra + da;
+
+            callback(basicSalary, hra, da, totalSalary);
+        }
+
+        function DisplaySalary(basic, hra, da, total) {
+
+            document.getElementById("output").innerHTML =
+                "Basic Salary: ₹" + basic +
+                "<br>HRA: ₹" + hra +
+                "<br>DA: ₹" + da +
+                "<br>Total Salary: ₹" + total;
+        }
+
+        CalculateSalary(30000, DisplaySalary);
+
+    </script>
+
+</body>
+</html>

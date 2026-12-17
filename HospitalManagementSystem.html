@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Patient Management</title>
+</head>
+<body>
+
+    <h1>Hospital Patient Management</h1>
+
+    <h3 id="output">Processing Appointment...</h3>
+
+    <script>
+
+        // Task 28: Hospital Patient Management
+
+        function FetchPatientDetails() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve({
+                        name: "Ankita",
+                        age: 22
+                    });
+
+                }, 1000);
+
+            });
+        }
+
+        function CheckDoctorAvailability() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let doctorAvailable = true;
+
+                    if (doctorAvailable) {
+
+                        resolve("Doctor Available");
+
+                    } else {
+
+                        reject("Doctor Not Available");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function BookAppointment() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Appointment Booked Successfully");
+
+                }, 1000);
+
+            });
+        }
+
+        function GenerateConfirmation() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Appointment Confirmation Generated");
+
+                }, 1000);
+
+            });
+        }
+
+        async function ManagePatient() {
+
+            try {
+
+                let patient = await FetchPatientDetails();
+
+                document.getElementById("output").innerHTML =
+                    "Patient Name: " + patient.name +
+                    "<br>Patient Age: " + patient.age;
+
+                let doctor = await CheckDoctorAvailability();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + doctor;
+
+                let booking = await BookAppointment();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + booking;
+
+                let confirmation = await GenerateConfirmation();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + confirmation;
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML +=
+                    "<br>Error: " + error;
+            }
+        }
+
+        ManagePatient();
+
+    </script>
+
+</body>
+</html>

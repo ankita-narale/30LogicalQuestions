@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Balance Verification</title>
+</head>
+<body>
+
+    <h1>Bank Balance Verification</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 15: Bank Balance Verification
+
+        let balance = 10000;
+
+        let withdrawAmount = 5000;
+
+        let bankPromise = new Promise(function(resolve, reject) {
+
+            if (withdrawAmount <= balance) {
+
+                resolve("Withdrawal Successful");
+
+            } else {
+
+                reject("Insufficient Balance");
+            }
+
+        });
+
+        bankPromise
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML =
+                    result + "<br>Remaining Balance: ₹" +
+                    (balance - withdrawAmount);
+
+            })
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML = error;
+
+            });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Transaction</title>
+</head>
+<body>
+
+    <h1>ATM Transaction System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 3: ATM Transaction
+
+        let balance = 10000;
+
+        function WithdrawMoney(amount, callback) {
+
+            if (amount <= balance) {
+
+                balance = balance - amount;
+
+                callback("Transaction Successful");
+
+            } else {
+
+                callback("Insufficient Account Balance");
+            }
+        }
+
+        function DisplayResult(result) {
+
+            document.getElementById("output").innerHTML =
+                result + "<br>Remaining Balance: ₹" + balance;
+        }
+
+        WithdrawMoney(3000, DisplayResult);
+
+    </script>
+
+</body>
+</html>

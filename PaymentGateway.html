@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Gateway</title>
+</head>
+<body>
+
+    <h1>Payment Gateway System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 20: Payment Gateway
+
+        function MakePayment(amount, paymentStatus) {
+
+            return new Promise(function(resolve, reject) {
+
+                if (paymentStatus === true) {
+
+                    resolve("Payment Successful");
+
+                } else {
+
+                    reject("Payment Failed");
+                }
+
+            });
+        }
+
+        MakePayment(5000, true)
+
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML =
+                    result + "<br>Payment Amount: ₹5000";
+
+            })
+
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML = error;
+
+            });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Signal</title>
+</head>
+<body>
+
+    <h1>Traffic Signal Simulation</h1>
+
+    <h2 id="output">Signal Starting...</h2>
+
+    <script>
+
+        // Task 10: Traffic Signal Simulation
+
+        function TrafficSignal() {
+
+            document.getElementById("output").innerHTML =
+                "RED - Stop";
+
+            setTimeout(function() {
+
+                document.getElementById("output").innerHTML =
+                    "YELLOW - Wait";
+
+                setTimeout(function() {
+
+                    document.getElementById("output").innerHTML =
+                        "GREEN - Go";
+
+                }, 2000);
+
+            }, 5000);
+        }
+
+        TrafficSignal();
+
+    </script>
+
+</body>
+</html>

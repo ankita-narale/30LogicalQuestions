@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Processing</title>
+</head>
+<body>
+
+    <h1>Student Result Processing</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 8: Student Result Processing
+
+        function CalculateResult(marks, callback) {
+
+            let total = 0;
+
+            for (let i = 0; i < marks.length; i++) {
+
+                total = total + marks[i];
+            }
+
+            let percentage = total / marks.length;
+
+            let grade;
+
+            if (percentage >= 90) {
+
+                grade = "A+";
+
+            } else if (percentage >= 75) {
+
+                grade = "A";
+
+            } else if (percentage >= 60) {
+
+                grade = "B";
+
+            } else if (percentage >= 40) {
+
+                grade = "C";
+
+            } else {
+
+                grade = "Fail";
+            }
+
+            callback(percentage, grade);
+        }
+
+        function DisplayResult(percentage, grade) {
+
+            document.getElementById("output").innerHTML =
+                "Percentage: " + percentage.toFixed(2) +
+                "%<br>Grade: " + grade;
+        }
+
+        CalculateResult([85, 90, 78, 88, 92], DisplayResult);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Payroll System</title>
+</head>
+<body>
+
+    <h1>Employee Payroll System</h1>
+
+    <h3 id="output">Generating Salary Slip...</h3>
+
+    <script>
+
+        // Task 27: Employee Payroll System
+
+        async function FetchEmployeeDetails() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve({
+                        name: "Ankita",
+                        basicSalary: 30000
+                    });
+
+                }, 1000);
+
+            });
+        }
+
+        async function CalculateSalary(basicSalary) {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let hra = basicSalary * 0.20;
+
+                    let da = basicSalary * 0.10;
+
+                    let grossSalary = basicSalary + hra + da;
+
+                    resolve(grossSalary);
+
+                }, 1000);
+
+            });
+        }
+
+        async function CalculateDeductions(grossSalary) {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let deductions = grossSalary * 0.10;
+
+                    resolve(deductions);
+
+                }, 1000);
+
+            });
+        }
+
+        async function GenerateSalarySlip() {
+
+            try {
+
+                let employee = await FetchEmployeeDetails();
+
+                let grossSalary =
+                    await CalculateSalary(employee.basicSalary);
+
+                let deductions =
+                    await CalculateDeductions(grossSalary);
+
+                let netSalary = grossSalary - deductions;
+
+                document.getElementById("output").innerHTML =
+                    "Employee Name: " + employee.name +
+                    "<br>Basic Salary: ₹" + employee.basicSalary +
+                    "<br>Gross Salary: ₹" + grossSalary +
+                    "<br>Deductions: ₹" + deductions +
+                    "<br>Net Salary: ₹" + netSalary +
+                    "<br>Salary Slip Generated Successfully";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Error: " + error;
+            }
+        }
+
+        GenerateSalarySlip();
+
+    </script>
+
+</body>
+</html>

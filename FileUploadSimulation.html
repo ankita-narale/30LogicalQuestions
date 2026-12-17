@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Upload Simulation</title>
+</head>
+<body>
+
+    <h1>File Upload Simulation</h1>
+
+    <h3 id="output">Uploading File...</h3>
+
+    <script>
+
+        // Task 19: File Upload Simulation
+
+        let uploadSuccess = true;
+
+        let uploadPromise = new Promise(function(resolve, reject) {
+
+            setTimeout(function() {
+
+                if (uploadSuccess) {
+
+                    resolve("File Uploaded Successfully");
+
+                } else {
+
+                    reject("File Upload Failed");
+                }
+
+            }, 5000);
+
+        });
+
+        uploadPromise
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML = result;
+
+            })
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML = error;
+
+            });
+
+    </script>
+
+</body>
+</html>

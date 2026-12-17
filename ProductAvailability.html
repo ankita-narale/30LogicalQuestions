@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Availability</title>
+</head>
+<body>
+
+    <h1>Product Availability System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 16: Product Availability
+
+        let stock = 15;
+
+        let productPromise = new Promise(function(resolve, reject) {
+
+            if (stock > 0) {
+
+                resolve("Product Available");
+
+            } else {
+
+                reject("Out of Stock");
+            }
+
+        });
+
+        productPromise
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML = result;
+
+            })
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML = error;
+
+            });
+
+    </script>
+
+</body>
+</html>

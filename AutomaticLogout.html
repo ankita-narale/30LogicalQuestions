@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automatic Logout</title>
+</head>
+<body>
+
+    <h1>Automatic Logout System</h1>
+
+    <button onclick="Login()">Login</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 13: Automatic Logout
+
+        let logoutTimer;
+
+        function Login() {
+
+            document.getElementById("output").innerHTML =
+                "Login Successful. Session Active.";
+
+            StartTimer();
+        }
+
+        function StartTimer() {
+
+            clearTimeout(logoutTimer);
+
+            logoutTimer = setTimeout(function() {
+
+                document.getElementById("output").innerHTML =
+                    "Session Expired";
+
+            }, 10000);
+        }
+
+        document.addEventListener("mousemove", StartTimer);
+        document.addEventListener("keydown", StartTimer);
+        document.addEventListener("click", StartTimer);
+
+    </script>
+
+</body>
+</html>

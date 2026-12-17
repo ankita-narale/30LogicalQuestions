@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Attendance System</title>
+</head>
+<body>
+
+    <h1>Employee Attendance System</h1>
+
+    <h3 id="output">Generating Attendance Report...</h3>
+
+    <script>
+
+        // Task 23: Employee Attendance System
+
+        function CheckAttendance() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let attendance = true;
+
+                    if (attendance) {
+
+                        resolve("Employee Attendance Available");
+
+                    } else {
+
+                        reject("Employee is Absent");
+                    }
+
+                }, 2000);
+
+            });
+        }
+
+        function CalculateWorkingHours() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let workingHours = 8;
+
+                    if (workingHours > 0) {
+
+                        resolve(workingHours);
+
+                    } else {
+
+                        reject("Working Hours Not Available");
+                    }
+
+                }, 2000);
+
+            });
+        }
+
+        function GenerateReport(hours) {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Attendance Report Generated Successfully");
+
+                }, 1000);
+
+            });
+        }
+
+        CheckAttendance()
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML =
+                result + "<br>";
+
+            return CalculateWorkingHours();
+
+        })
+
+        .then(function(hours) {
+
+            document.getElementById("output").innerHTML +=
+                "Working Hours: " + hours + "<br>";
+
+            return GenerateReport(hours);
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML += result;
+
+        })
+
+        .catch(function(error) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>" + error;
+
+        });
+
+    </script>
+
+</body>
+</html>

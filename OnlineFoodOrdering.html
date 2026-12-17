@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering</title>
+</head>
+<body>
+
+    <h1>Online Food Ordering System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 2: Online Food Ordering
+
+        function PlaceOrder(orderId, callback) {
+
+            document.getElementById("output").innerHTML =
+                "Order ID: " + orderId;
+
+            callback();
+        }
+
+        function ConfirmOrder() {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Order confirmed";
+        }
+
+        PlaceOrder(101, ConfirmOrder);
+
+    </script>
+
+</body>
+</html>

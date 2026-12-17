@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Admission Process</title>
+</head>
+<body>
+
+    <h1>Student Admission System</h1>
+
+    <h3 id="output">Processing Admission...</h3>
+
+    <script>
+
+        // Task 21: Student Admission Process
+
+        function VerifyDocuments() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let documentsVerified = true;
+
+                    if (documentsVerified) {
+
+                        resolve("Student Documents Verified");
+
+                    } else {
+
+                        reject("Document Verification Failed");
+                    }
+
+                }, 2000);
+
+            });
+        }
+
+        function VerifyFees() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let feesPaid = true;
+
+                    if (feesPaid) {
+
+                        resolve("Admission Fees Verified");
+
+                    } else {
+
+                        reject("Admission Fees Not Paid");
+                    }
+
+                }, 2000);
+
+            });
+        }
+
+        function AllocateStudentID() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let studentID = 101;
+
+                    if (studentID > 0) {
+
+                        resolve("Student ID Allocated: " + studentID);
+
+                    } else {
+
+                        reject("Student ID Allocation Failed");
+                    }
+
+                }, 2000);
+
+            });
+        }
+
+        function ConfirmAdmission() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Admission Confirmed Successfully");
+
+                }, 2000);
+
+            });
+        }
+
+        VerifyDocuments()
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML =
+                result + "<br>";
+
+            return VerifyFees();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return AllocateStudentID();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return ConfirmAdmission();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result;
+
+        })
+
+        .catch(function(error) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>" + error;
+
+        });
+
+    </script>
+
+</body>
+</html>

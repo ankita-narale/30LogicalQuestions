@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP Verification</title>
+</head>
+<body>
+
+    <h1>OTP Verification System</h1>
+
+    <h3 id="otp"></h3>
+
+    <input type="text" id="userOTP" placeholder="Enter OTP">
+
+    <button onclick="VerifyOTP()">Verify OTP</button>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 11: OTP Verification
+
+        let generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+        setTimeout(function() {
+
+            document.getElementById("otp").innerHTML =
+                "Your OTP is: " + generatedOTP;
+
+        }, 3000);
+
+        function VerifyOTP() {
+
+            let enteredOTP = document.getElementById("userOTP").value;
+
+            if (enteredOTP === "") {
+
+                document.getElementById("output").innerHTML =
+                    "Please enter OTP";
+
+            } else if (enteredOTP === String(generatedOTP)) {
+
+                document.getElementById("output").innerHTML =
+                    "OTP Verified Successfully";
+
+            } else {
+
+                document.getElementById("output").innerHTML =
+                    "Invalid OTP";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

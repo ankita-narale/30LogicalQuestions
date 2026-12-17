@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Authentication</title>
+</head>
+<body>
+
+    <h1>Login Authentication System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 5: Login Authentication
+
+        function Login(username, password, callback) {
+
+            if (username === "admin" && password === "12345") {
+
+                callback("Login Successful! Welcome to Dashboard.");
+
+            } else {
+
+                callback("Invalid Username or Password");
+            }
+        }
+
+        function DisplayMessage(message) {
+
+            document.getElementById("output").innerHTML = message;
+        }
+
+        Login("admin", "12345", DisplayMessage);
+
+    </script>
+
+</body>
+</html>

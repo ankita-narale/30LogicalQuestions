@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Ticket Booking</title>
+</head>
+<body>
+
+    <h1>Railway Ticket Booking System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 12: Railway Ticket Booking
+
+        function SearchTrains() {
+
+            document.getElementById("output").innerHTML =
+                "Searching trains...";
+
+            setTimeout(function() {
+
+                CheckSeats();
+
+            }, 2000);
+        }
+
+        function CheckSeats() {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Checking seat availability...";
+
+            setTimeout(function() {
+
+                BookTicket();
+
+            }, 2000);
+        }
+
+        function BookTicket() {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Booking ticket...";
+
+            setTimeout(function() {
+
+                ConfirmTicket();
+
+            }, 2000);
+        }
+
+        function ConfirmTicket() {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Ticket confirmed successfully";
+        }
+
+        SearchTrains();
+
+    </script>
+
+</body>
+</html>

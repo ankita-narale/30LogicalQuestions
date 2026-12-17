@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking</title>
+</head>
+<body>
+
+    <h1>Movie Ticket Booking System</h1>
+
+    <h3 id="output">Booking Your Movie Ticket...</h3>
+
+    <script>
+
+        // Task 24: Movie Ticket Booking
+
+        function CheckSeatAvailability() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let seatsAvailable = true;
+
+                    if (seatsAvailable) {
+
+                        resolve("Seats Available");
+
+                    } else {
+
+                        reject("Seats Not Available");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function ReserveSeats() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let seatsReserved = true;
+
+                    if (seatsReserved) {
+
+                        resolve("Seats Reserved Successfully");
+
+                    } else {
+
+                        reject("Seat Reservation Failed");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function ProcessPayment() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let paymentSuccess = true;
+
+                    if (paymentSuccess) {
+
+                        resolve("Payment Successful");
+
+                    } else {
+
+                        reject("Payment Failed");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function GenerateTicket() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Movie Ticket Generated Successfully");
+
+                }, 1000);
+
+            });
+        }
+
+        CheckSeatAvailability()
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML =
+                result + "<br>";
+
+            return ReserveSeats();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return ProcessPayment();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return GenerateTicket();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML += result;
+
+        })
+
+        .catch(function(error) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Error: " + error;
+
+        });
+
+    </script>
+
+</body>
+</html>

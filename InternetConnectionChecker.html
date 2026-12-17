@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internet Connection Checker</title>
+</head>
+<body>
+
+    <h1>Internet Connection Checker</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 17: Internet Connection Checker
+
+        let isConnected = true;
+
+        let internetPromise = new Promise(function(resolve, reject) {
+
+            if (isConnected) {
+
+                resolve("Internet Connected Successfully");
+
+            } else {
+
+                reject("Internet Connection Failed");
+            }
+
+        });
+
+        internetPromise
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML = result;
+
+            })
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML = error;
+
+            });
+
+    </script>
+
+</body>
+</html>

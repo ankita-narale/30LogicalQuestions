@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Order Tracking</title>
+</head>
+<body>
+
+    <h1>E-Commerce Order Tracking System</h1>
+
+    <h3 id="output">Tracking Your Order...</h3>
+
+    <script>
+
+        // Task 29: E-Commerce Order Tracking
+
+        function FetchOrderDetails() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let order = {
+                        orderID: 101,
+                        productName: "Laptop",
+                        amount: 45000
+                    };
+
+                    resolve(order);
+
+                }, 1000);
+
+            });
+        }
+
+        function CheckPaymentStatus() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let paymentSuccess = true;
+
+                    if (paymentSuccess) {
+
+                        resolve("Payment Successful");
+
+                    } else {
+
+                        reject("Payment Pending");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function CheckDeliveryStatus() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let deliveryStatus = "Out for Delivery";
+
+                    if (deliveryStatus) {
+
+                        resolve(deliveryStatus);
+
+                    } else {
+
+                        reject("Delivery Status Not Available");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        async function TrackOrder() {
+
+            try {
+
+                let order = await FetchOrderDetails();
+
+                document.getElementById("output").innerHTML =
+                    "Order ID: " + order.orderID +
+                    "<br>Product: " + order.productName +
+                    "<br>Amount: ₹" + order.amount;
+
+                let payment = await CheckPaymentStatus();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>" + payment;
+
+                let delivery = await CheckDeliveryStatus();
+
+                document.getElementById("output").innerHTML +=
+                    "<br>Delivery Status: " + delivery;
+
+                document.getElementById("output").innerHTML +=
+                    "<br>Final Order Status: Order in Transit";
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML +=
+                    "<br>Error: " + error;
+            }
+        }
+
+        TrackOrder();
+
+    </script>
+
+</body>
+</html>

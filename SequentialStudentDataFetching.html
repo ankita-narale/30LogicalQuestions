@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Data Fetching</title>
+</head>
+<body>
+
+    <h1>Sequential Student Data Fetching</h1>
+
+    <h3 id="output">Fetching Student Data...</h3>
+
+    <script>
+
+        // Task 26: Sequential Student Data Fetching
+
+        function FetchStudent(studentID) {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    if (studentID > 0) {
+
+                        resolve("Student ID: " + studentID);
+
+                    } else {
+
+                        reject("Invalid Student ID");
+                    }
+
+                }, 3000);
+
+            });
+        }
+
+        async function GetStudentData() {
+
+            try {
+
+                let student1 = await FetchStudent(101);
+
+                document.getElementById("output").innerHTML =
+                    student1 + "<br>";
+
+                let student2 = await FetchStudent(102);
+
+                document.getElementById("output").innerHTML +=
+                    student2 + "<br>";
+
+                let student3 = await FetchStudent(103);
+
+                document.getElementById("output").innerHTML +=
+                    student3;
+
+            }
+
+            catch(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Error: " + error;
+            }
+        }
+
+        GetStudentData();
+
+    </script>
+
+</body>
+</html>

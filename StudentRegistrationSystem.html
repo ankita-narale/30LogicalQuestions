@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+</head>
+<body>
+
+    <h1>Student Registration System</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 1: Student Registration System
+
+        function RegisterStudent(name, callback) {
+
+            document.getElementById("output").innerHTML =
+                "Student Name: " + name;
+
+            callback();
+        }
+
+        function DisplayMessage() {
+
+            document.getElementById("output").innerHTML +=
+                "<br>Student registered successfully";
+        }
+
+        RegisterStudent("Ankita", DisplayMessage);
+
+    </script>
+
+</body>
+</html>

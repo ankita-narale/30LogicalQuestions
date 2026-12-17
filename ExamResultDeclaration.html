@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Result Declaration</title>
+</head>
+<body>
+
+    <h1>Exam Result Declaration</h1>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        // Task 18: Exam Result Declaration
+
+        let marks = 75;
+
+        let resultPromise = new Promise(function(resolve, reject) {
+
+            if (marks >= 40) {
+
+                resolve("Pass");
+
+            } else {
+
+                reject("Fail");
+            }
+
+        });
+
+        resultPromise
+            .then(function(result) {
+
+                document.getElementById("output").innerHTML =
+                    "Student Marks: " + marks +
+                    "<br>Result: " + result;
+
+            })
+            .catch(function(error) {
+
+                document.getElementById("output").innerHTML =
+                    "Student Marks: " + marks +
+                    "<br>Result: " + error;
+
+            });
+
+    </script>
+
+</body>
+</html>

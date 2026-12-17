@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping Workflow</title>
+</head>
+<body>
+
+    <h1>Online Shopping System</h1>
+
+    <h3 id="output">Processing Order...</h3>
+
+    <script>
+
+        // Task 22: Online Shopping Workflow
+
+        function CheckProduct() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let stock = 10;
+
+                    if (stock > 0) {
+
+                        resolve("Product Available");
+
+                    } else {
+
+                        reject("Product Out of Stock");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function AddToCart() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let added = true;
+
+                    if (added) {
+
+                        resolve("Product Added to Cart");
+
+                    } else {
+
+                        reject("Unable to Add Product");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function ProcessPayment() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    let paymentSuccess = true;
+
+                    if (paymentSuccess) {
+
+                        resolve("Payment Successful");
+
+                    } else {
+
+                        reject("Payment Failed");
+                    }
+
+                }, 1000);
+
+            });
+        }
+
+        function GenerateOrderID() {
+
+            return new Promise(function(resolve, reject) {
+
+                setTimeout(function() {
+
+                    resolve("Order ID: ORD101");
+
+                }, 1000);
+
+            });
+        }
+
+        CheckProduct()
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML =
+                result + "<br>";
+
+            return AddToCart();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return ProcessPayment();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result + "<br>";
+
+            return GenerateOrderID();
+
+        })
+
+        .then(function(result) {
+
+            document.getElementById("output").innerHTML +=
+                result;
+
+        })
+
+        .catch(function(error) {
+
+            document.getElementById("output").innerHTML +=
+                "<br>" + error;
+
+        });
+
+    </script>
+
+</body>
+</html>
